@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PRD Feature Spec",
+  "type": "object",
+  "required": ["prd_id", "title", "goal", "requirements", "acceptance_criteria"],
+  "properties": {
+    "prd_id": { "type": "string", "pattern": "^PRD-\\d{3}$" },
+    "title": { "type": "string", "minLength": 3 },
+    "goal": { "type": "string", "minLength": 10 },
+    "depends_on": { "type": "array", "items": { "type": "string" } },
+    "apis": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["method", "path"],
+        "properties": {
+          "method": { "type": "string" },
+          "path": { "type": "string" },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "data_models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "fields"],
+        "properties": {
+          "name": { "type": "string" },
+          "fields": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["name", "type"],
+              "properties": {
+                "name": { "type": "string" },
+                "type": { "type": "string" },
+                "required": { "type": "boolean", "default": true }
+              }
+            }
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 5 },
+      "minItems": 3
+    },
+    "acceptance_criteria": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 5 },
+      "minItems": 3
+    },
+    "non_goals": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "string" }
+  },
+  "additionalProperties": false
+}
